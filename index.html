@@ -14,9 +14,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-  </script>
 </head>
 <body class="locked">
   <canvas id="scene"></canvas>
@@ -34,6 +31,7 @@
       <p class="intro-small">psst… ada hadiah kecil</p>
       <h1 class="intro-title">untuk <span data-bind="namaKamu">kamu</span></h1>
     </div>
+    <div class="intro-gift" role="button" aria-label="Buka hadiah">🎁</div>
     <div class="intro-bottom">
       <button id="btnOpen" class="btn btn-big">🎁 Buka Hadiahnya</button>
       <p class="intro-hint">nyalakan suaranya ya 🔊</p>
@@ -59,7 +57,6 @@
           <div class="cd-box"><b id="cd-s">00</b><span>detik</span></div>
         </div>
         <p id="cd-label" class="cd-label">menuju tahun baru bareng kamu ✨</p>
-        <p class="bear-hint">psst… coba klik beruangnya 🐻</p>
         <a href="#terima-kasih" class="scroll-hint">scroll ke bawah<br><span>↓</span></a>
       </div>
     </section>
