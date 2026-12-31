@@ -218,16 +218,95 @@ body:not(.opened) #content * { pointer-events: none !important; }
 .flip-face.back h3 { color: var(--gold); }
 .flip-face.back p { color: #fff; }
 
-/* Wishes */
-.wishes { list-style: none; max-width: 780px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
-.wishes li {
-  display: flex; gap: 16px; align-items: flex-start; text-align: left; padding: 18px 22px; border-radius: 20px;
-  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); line-height: 1.65; white-space: pre-line;
-  transition: border-color .6s, box-shadow .6s, opacity .9s ease var(--d,0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms);
+/* Pretty Cards (Bab 1 Terima Kasih & Bab 3 Kesalahan & Maafku) */
+.pretty-card {
+  position: relative; width: 100%; max-width: 740px; text-align: left;
+  padding: 36px 34px 34px; border-radius: 28px; overflow: hidden;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 56px rgba(8, 3, 24, 0.52);
 }
-.wishes li .lan { font-size: 1.7rem; flex: none; transition: transform .8s; }
-.wishes li.flown { border-color: rgba(255,210,122,.7); box-shadow: 0 0 26px rgba(255,170,80,.35); }
-.wishes li.flown .lan { transform: translateY(-6px) scale(1.15); filter: drop-shadow(0 0 10px #ffb347); }
+.pretty-orn {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-bottom: 24px; color: var(--gold); font-size: .95rem;
+}
+.pretty-orn i { flex: 1; max-width: 80px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 210, 122, 0.55), transparent); }
+.pretty-body p {
+  font-size: 1.03rem; line-height: 1.88; color: rgba(255, 246, 252, 0.92);
+  margin-bottom: 1.2em;
+}
+.pretty-body p:last-child { margin-bottom: 0; }
+.pretty-body p.lead {
+  font-size: 1.12rem; font-weight: 600; color: #fff;
+}
+
+/* Bab 1: Sakura Rose-Pearl Card */
+.thanks-card {
+  background: linear-gradient(150deg, rgba(66, 24, 72, 0.72), rgba(30, 15, 58, 0.80));
+  border: 1px solid rgba(255, 165, 206, 0.36);
+}
+.thanks-card::before {
+  content: ''; position: absolute; width: 260px; height: 260px; top: -110px; right: -80px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 126, 182, 0.28), transparent 70%); pointer-events: none;
+}
+.thanks-card::after {
+  content: ''; position: absolute; width: 220px; height: 220px; bottom: -100px; left: -70px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 122, 0.18), transparent 70%); pointer-events: none;
+}
+.thanks-card .pretty-quote {
+  margin-top: 26px; padding: 20px 22px; border-radius: 18px; text-align: center;
+  background: linear-gradient(135deg, rgba(255, 126, 182, 0.22), rgba(255, 210, 122, 0.14));
+  border: 1px solid rgba(255, 175, 212, 0.42);
+  font-family: 'Dancing Script', cursive; font-size: clamp(1.38rem, 3.2vw, 1.7rem); line-height: 1.45; color: #fff;
+  text-shadow: 0 2px 16px rgba(255, 126, 182, 0.45);
+}
+
+/* Bab 3: Starlit Lilac-Velvet Card */
+.apology-card {
+  background: linear-gradient(160deg, rgba(28, 22, 68, 0.78), rgba(18, 12, 46, 0.86));
+  border: 1px solid rgba(195, 166, 255, 0.30);
+  border-top: 3px solid var(--gold);
+}
+.apology-card::before {
+  content: ''; position: absolute; width: 280px; height: 280px; top: -120px; left: 50%; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(circle, rgba(195, 166, 255, 0.20), transparent 70%); pointer-events: none;
+}
+.apology-card .pretty-sep {
+  text-align: center; color: rgba(255, 210, 122, 0.65); letter-spacing: .5em;
+  font-size: .85rem; margin: 22px 0;
+}
+.apology-card .pretty-sign {
+  margin-top: 26px; padding-top: 20px; border-top: 1px dashed rgba(255, 210, 122, 0.32);
+  text-align: center; font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.35rem, 3vw, 1.65rem); color: var(--gold);
+}
+
+/* Wishes (Bab 4: Glowing Lantern Cards) */
+.wishes { list-style: none; max-width: 760px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.wishes li {
+  display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 22px 24px; border-radius: 22px;
+  background: linear-gradient(145deg, rgba(36, 22, 72, 0.74), rgba(22, 14, 48, 0.80));
+  border: 1px solid rgba(255, 210, 122, 0.24); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px rgba(8, 3, 24, 0.36);
+  transition: border-color .6s, box-shadow .6s, background .6s, opacity .9s ease var(--d,0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms);
+}
+.wishes li.wish-tone-1 { border-color: rgba(255, 148, 198, 0.30); }
+.wishes li.wish-tone-2 { border-color: rgba(195, 166, 255, 0.30); }
+.wish-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+.wish-tag {
+  display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+}
+.wishes li.wish-tone-1 .wish-tag { color: var(--pink); }
+.wishes li.wish-tone-2 .wish-tag { color: var(--lilac); }
+.wish-star { font-size: .95rem; opacity: .75; }
+.wishes li .lan { font-size: 1.25rem; display: inline-block; transition: transform .7s; }
+.wish-text { font-size: .98rem; line-height: 1.82; color: rgba(255, 246, 252, 0.92); white-space: pre-line; }
+.wishes li.flown {
+  border-color: rgba(255, 210, 122, 0.8);
+  background: linear-gradient(145deg, rgba(66, 42, 34, 0.78), rgba(32, 18, 56, 0.84));
+  box-shadow: 0 0 30px rgba(255, 178, 86, 0.38);
+}
+.wishes li.flown .lan { transform: translateY(-5px) scale(1.2); filter: drop-shadow(0 0 10px #ffb347); }
 
 /* Envelope */
 .envelope { position: relative; width: min(340px, 82vw); aspect-ratio: 3 / 2; margin: 30px auto 8px; cursor: pointer; perspective: 900px; }
@@ -381,9 +460,17 @@ button, .flip, .polaroid, .envelope { touch-action: manipulation; user-select: n
   .media-wrap.ph { font-size: 2.4rem; }
   .gallery-note { font-size: .82rem; }
 
+  /* Bab 1 & Bab 3 di HP */
+  .pretty-card { padding: 26px 20px 24px; border-radius: 22px; backdrop-filter: blur(6px); }
+  .pretty-orn { margin-bottom: 18px; }
+  .pretty-body p { font-size: .94rem; line-height: 1.82; }
+  .pretty-body p.lead { font-size: 1.02rem; }
+  .thanks-card .pretty-quote { padding: 16px 14px; margin-top: 20px; }
+
   /* harapan */
-  .wishes li { padding: 14px 16px; gap: 12px; font-size: .95rem; border-radius: 16px; backdrop-filter: blur(6px); }
-  .wishes li .lan { font-size: 1.4rem; }
+  .wishes { gap: 13px; }
+  .wishes li { padding: 18px 18px; border-radius: 18px; backdrop-filter: blur(6px); }
+  .wish-text { font-size: .93rem; line-height: 1.78; }
 
   /* surat */
   .letter { --lh: 1.85rem; padding: 36px 20px 26px; font-size: 1.28rem; line-height: var(--lh);

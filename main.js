@@ -936,20 +936,31 @@ function fillContent() {
   });
   document.title = `Selamat Tahun Baru ${CONFIG.tahunBaru}, ${CONFIG.namaKamu} 💖`;
 
-  const toNoteHTML = (val) => {
+  const toParas = (val) => {
     const raw = typeof val === 'string' ? val : (val || []).map((x) => (typeof x === 'string' ? x : x.isi)).join('\n\n');
-    return raw.split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p.trim())}</p>`).join('');
+    return raw.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   };
 
-  // terima kasih (catatan menyatu seperti bab 5)
-  $('#thanksNote').innerHTML = toNoteHTML(CONFIG.terimaKasih);
+  // Bab 1: Terima Kasih (Sakura Pearl Card)
+  const tk = toParas(CONFIG.terimaKasih);
+  $('#thanksNote').innerHTML = `
+    <div class="pretty-orn"><span>🌸</span><i></i><span>✦</span><i></i><span>🌸</span></div>
+    <div class="pretty-body">${tk.slice(0, -1).map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>`).join('')}</div>
+    ${tk.length > 1 ? `<div class="pretty-quote">${esc(tk[tk.length - 1])}</div>` : ''}`;
 
-  // kesalahan & maaf (catatan menyatu seperti bab 5)
-  $('#apologyNote').innerHTML = toNoteHTML(CONFIG.kekesalan);
+  // Bab 3: Kesalahan & Maafku (Starlit Velvet Card)
+  const ap = toParas(CONFIG.kekesalan);
+  $('#apologyNote').innerHTML = `
+    <div class="pretty-orn"><span>🌙</span><i></i><span>✧</span><i></i><span>🌙</span></div>
+    <div class="pretty-body">${ap.slice(0, -1).map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>${i === 3 || i === 7 ? '<div class="pretty-sep">· ✦ ·</div>' : ''}`).join('')}</div>
+    ${ap.length > 1 ? `<div class="pretty-sign">${esc(ap[ap.length - 1])}</div>` : ''}`;
 
-  // harapan
+  // Bab 4: Harapan 2027 (Glowing Lantern Wish Cards)
   $('#wishList').innerHTML = (CONFIG.harapan || []).map((w, i) => `
-    <li class="reveal" style="--d:${i * 90}ms"><span class="lan">🏮</span><span>${esc(w)}</span></li>`).join('');
+    <li class="reveal wish-tone-${i % 3}" style="--d:${i * 70}ms">
+      <div class="wish-top"><span class="wish-tag"><span class="lan">🏮</span> Harapan ${String(i + 1).padStart(2, '0')}</span><span class="wish-star">✨</span></div>
+      <p class="wish-text">${esc(w)}</p>
+    </li>`).join('');
 
   buildGallery();
   buildNav();
