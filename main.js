@@ -53,53 +53,18 @@ function resize() {
 resize();
 addEventListener('resize', resize);
 
-// Stars
-const starCount = isMobile ? 110 : 190;
-const stars = Array.from({ length: starCount }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  r: rand(0.6, 2.1),
-  phase: rand(0, Math.PI * 2),
-  speed: rand(0.8, 2.4),
-  tint: pick(['255,255,255', '255,220,240', '255,236,185', '200,220,255']),
-  depth: rand(0.2, 1),
-}));
-
-// Floating sakura petals
-const petalCount = isMobile ? 18 : 30;
-const petals = Array.from({ length: petalCount }, () => ({
+// Glowing woodland fireflies
+const fireflyCount = isMobile ? 26 : 46;
+const fireflies = Array.from({ length: fireflyCount }, () => ({
   x: rand(0, W),
-  y: rand(-H, H),
-  vx: rand(-18, -5),
-  vy: rand(16, 36),
-  size: rand(5, 11),
-  rot: rand(0, Math.PI * 2),
-  spin: rand(-1.4, 1.4),
-  sway: rand(0, Math.PI * 2),
-  color: pick(['rgba(255,182,213,0.68)', 'rgba(255,204,225,0.62)', 'rgba(255,230,240,0.55)']),
-}));
-
-// Soft bokeh orbs
-const bokeh = Array.from({ length: isMobile ? 8 : 14 }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  r: rand(40, 120),
+  y: rand(0, H),
+  vx: rand(-14, 14),
+  vy: rand(-12, 8),
+  r: rand(1.4, 3.2),
   phase: rand(0, Math.PI * 2),
-  color: pick(['rgba(255,126,182,0.06)', 'rgba(195,166,255,0.06)', 'rgba(255,210,122,0.05)']),
+  speed: rand(1.2, 2.8),
+  tint: pick(['255,232,148', '196,245,190', '255,205,222', '255,246,205']),
 }));
-
-// Shooting stars
-const meteors = [];
-function spawnMeteor() {
-  meteors.push({
-    x: rand(W * 0.2, W * 0.95),
-    y: rand(H * 0.04, H * 0.35),
-    vx: -rand(380, 560),
-    vy: rand(140, 240),
-    life: 0,
-    max: rand(0.7, 1.1),
-  });
-}
 
 // Fireworks
 const fireworks = [];
@@ -225,7 +190,7 @@ function enableGyro() {
   } else addEventListener('deviceorientation', onOrient);
 }
 
-// Main 2D render loop
+// Main 2D overlay loop (transparent over Enchanted Woodland video)
 let lastTs = performance.now();
 let elapsed = 0;
 function animate(ts) {
@@ -234,98 +199,24 @@ function animate(ts) {
   lastTs = ts;
   elapsed += dt;
 
-  // 1. Night sky gradient
-  const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#0c0d24');
-  sky.addColorStop(0.5, '#19143a');
-  sky.addColorStop(1, '#2b1846');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, H);
 
-  // 2. Soft drifting aurora glow
-  const a1x = W * (0.25 + Math.sin(elapsed * 0.14) * 0.12) - S.px * 24;
-  const a1y = H * 0.24 - S.py * 16;
-  const g1 = ctx.createRadialGradient(a1x, a1y, 10, a1x, a1y, Math.max(W, H) * 0.55);
-  g1.addColorStop(0, 'rgba(255, 126, 182, 0.14)');
-  g1.addColorStop(0.5, 'rgba(165, 130, 255, 0.07)');
-  g1.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g1;
-  ctx.fillRect(0, 0, W, H);
-
-  const a2x = W * (0.78 + Math.cos(elapsed * 0.11) * 0.12) + S.px * 18;
-  const a2y = H * 0.68 + S.py * 14;
-  const g2 = ctx.createRadialGradient(a2x, a2y, 10, a2x, a2y, Math.max(W, H) * 0.5);
-  g2.addColorStop(0, 'rgba(255, 210, 122, 0.10)');
-  g2.addColorStop(0.5, 'rgba(195, 166, 255, 0.06)');
-  g2.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g2;
-  ctx.fillRect(0, 0, W, H);
-
-  // 3. Soft glowing moon
-  const mx = W * (isMobile ? 0.82 : 0.85) - S.px * 10;
-  const my = H * 0.14 - S.py * 8 - S.scroll * 40;
-  const mr = isMobile ? 22 : 30;
-  const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4.5);
-  mg.addColorStop(0, 'rgba(255, 245, 210, 0.55)');
-  mg.addColorStop(0.35, 'rgba(255, 224, 150, 0.15)');
-  mg.addColorStop(1, 'rgba(255, 224, 150, 0)');
-  ctx.fillStyle = mg;
-  ctx.beginPath(); ctx.arc(mx, my, mr * 4.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff5d6';
-  ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-
-  // 4. Bokeh orbs
-  for (const b of bokeh) {
-    const bx = b.x * W + Math.sin(elapsed * 0.25 + b.phase) * 28;
-    const by = b.y * H + Math.cos(elapsed * 0.2 + b.phase) * 20;
-    ctx.fillStyle = b.color;
-    ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2); ctx.fill();
-  }
-
-  // 5. Twinkling stars
-  for (const st of stars) {
-    const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsed * st.speed + st.phase));
-    const sx = ((st.x * W - S.px * 18 * st.depth) % W + W) % W;
-    const sy = ((st.y * H - S.py * 12 * st.depth - S.scroll * 60 * st.depth) % H + H) % H;
-    ctx.fillStyle = `rgba(${st.tint},${alpha.toFixed(2)})`;
-    ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2); ctx.fill();
-  }
-
-  // 6. Shooting stars
-  if (elapsed > S.nextMeteor) {
-    spawnMeteor();
-    S.nextMeteor = elapsed + rand(4.5, 9);
-  }
-  for (let i = meteors.length - 1; i >= 0; i--) {
-    const m = meteors[i];
-    m.life += dt;
-    m.x += m.vx * dt;
-    m.y += m.vy * dt;
-    const a = Math.sin((m.life / m.max) * Math.PI);
-    const gr = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 0.16, m.y - m.vy * 0.16);
-    gr.addColorStop(0, `rgba(255,255,255,${a})`);
-    gr.addColorStop(1, 'rgba(255,210,240,0)');
-    ctx.strokeStyle = gr;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 0.16, m.y - m.vy * 0.16); ctx.stroke();
-    if (m.life >= m.max) meteors.splice(i, 1);
-  }
-
-  // 7. Floating sakura petals
-  for (const p of petals) {
-    p.x += (p.vx + Math.sin(elapsed * 1.1 + p.sway) * 14) * dt;
-    p.y += p.vy * dt;
-    p.rot += p.spin * dt;
-    if (p.y > H + 20) { p.y = -20; p.x = rand(0, W + 80); }
-    if (p.x < -30) p.x = W + 20;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+  // 1. Woodland fireflies
+  for (const f of fireflies) {
+    f.x += (f.vx + Math.sin(elapsed * 0.9 + f.phase) * 12) * dt;
+    f.y += (f.vy + Math.cos(elapsed * 0.7 + f.phase) * 10) * dt;
+    if (f.x < -20) f.x = W + 20;
+    if (f.x > W + 20) f.x = -20;
+    if (f.y < -20) f.y = H + 20;
+    if (f.y > H + 20) f.y = -20;
+    const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(elapsed * f.speed + f.phase));
+    const gx = f.x - S.px * 12, gy = f.y - S.py * 10;
+    const gr = ctx.createRadialGradient(gx, gy, 0.5, gx, gy, f.r * 5.2);
+    gr.addColorStop(0, `rgba(${f.tint},${(pulse * 0.9).toFixed(2)})`);
+    gr.addColorStop(0.4, `rgba(${f.tint},${(pulse * 0.3).toFixed(2)})`);
+    gr.addColorStop(1, `rgba(${f.tint},0)`);
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(gx, gy, f.r * 5.2, 0, Math.PI * 2); ctx.fill();
   }
 
   // 8. Floating sky lanterns
@@ -434,6 +325,8 @@ function openGift() {
     music.play().then(() => $('#btnMusic').classList.add('playing')).catch(() => {});
   }
 
+  const bgv = $('#bgVideo');
+  if (bgv) bgv.play().catch(() => {});
   const giftEl = $('.intro-gift');
   if (giftEl) giftEl.classList.add('opening');
   burstConfetti(W / 2, H * 0.48);
@@ -462,18 +355,31 @@ function fillContent() {
   });
   document.title = `Selamat Tahun Baru ${CONFIG.tahunBaru}, ${CONFIG.namaKamu} 💖`;
 
-  const toNoteHTML = (val) => {
+  const toParas = (val) => {
     const raw = typeof val === 'string' ? val : (val || []).map((x) => (typeof x === 'string' ? x : x.isi)).join('\n\n');
-    return raw.split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p.trim())}</p>`).join('');
+    return raw.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   };
 
-  // terima kasih & kesalahan/maaf (catatan menyatu seperti bab 5)
-  $('#thanksNote').innerHTML = toNoteHTML(CONFIG.terimaKasih);
-  $('#apologyNote').innerHTML = toNoteHTML(CONFIG.kekesalan);
+  // Bab 1: Terima Kasih (editorial botanical card dengan pull-quote penutup)
+  const tk = toParas(CONFIG.terimaKasih);
+  $('#thanksNote').innerHTML = `
+    <div class="story-badge">✦ UNTUKMU ✦</div>
+    <div class="story-body">${tk.slice(0, -1).map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>`).join('')}</div>
+    ${tk.length > 1 ? `<blockquote class="story-quote">${esc(tk[tk.length - 1])}</blockquote>` : ''}`;
 
-  // harapan
+  // Bab 3: Kesalahan & Maafku (velvet midnight confession dengan pembatas bintang & penutup lembut)
+  const ap = toParas(CONFIG.kekesalan);
+  $('#apologyNote').innerHTML = `
+    <div class="story-badge">✦ PENGAKUAN &amp; MAAF ✦</div>
+    <div class="story-body">${ap.slice(0, -1).map((p, i) => `<p class="${i === 0 ? 'lead' : ''}">${esc(p)}</p>${i === 3 || i === 7 ? '<div class="story-sep">· · ✦ · ·</div>' : ''}`).join('')}</div>
+    ${ap.length > 1 ? `<div class="story-sign">${esc(ap[ap.length - 1])}</div>` : ''}`;
+
+  // Bab 4: Harapan 2027 (timeline lampion bernomor)
   $('#wishList').innerHTML = (CONFIG.harapan || []).map((w, i) => `
-    <li class="reveal" style="--d:${i * 90}ms"><span class="lan">🏮</span><span>${esc(w)}</span></li>`).join('');
+    <li class="reveal" style="--d:${i * 75}ms">
+      <div class="wish-node"><span class="lan">🏮</span><span class="wish-num">${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="wish-card"><p>${esc(w)}</p></div>
+    </li>`).join('');
 
   buildGallery();
   buildNav();
