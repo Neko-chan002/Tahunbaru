@@ -641,7 +641,7 @@ function openGift() {
   const music = $('#bgm');
   if (MEM.musik) {
     music.volume = 0.6;
-    music.play().then(() => $('#btnMusic').classList.add('playing')).catch(() => {});
+    music.play().catch(() => {});
   }
 
   // shake
@@ -1210,11 +1210,6 @@ $('#btnLantern').addEventListener('click', () => {
 });
 $('#envelope').addEventListener('click', openLetter);
 $('#envelope').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openLetter(); });
-$('#btnMusic').addEventListener('click', () => {
-  const a = $('#bgm'), b = $('#btnMusic');
-  if (a.paused) { a.play().then(() => b.classList.add('playing')).catch(() => {}); }
-  else { a.pause(); b.classList.remove('playing'); }
-});
 
 /* =========================================================
    Boot
@@ -1234,7 +1229,6 @@ async function boot() {
   startCountdown();
   if (MEM.musik) {
     $('#bgm').src = MEM.musik;
-    $('#btnMusic').classList.remove('hidden');
   }
   drawSign(CONFIG.tahunBaru);
   document.fonts.ready.then(() => drawSign(CONFIG.tahunBaru));
