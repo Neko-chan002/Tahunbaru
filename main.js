@@ -1187,7 +1187,8 @@ function typeLetter() {
   let pi = 0, ci = 0, p = null, skip = false;
   $('#letter').addEventListener('click', () => (skip = true));
   const done = () => {
-    $('.letter-sign').classList.remove('hidden');
+    const last = (paras[paras.length - 1] || '').trim();
+    if (!last.startsWith('Aku')) $('.letter-sign').classList.remove('hidden');
     launchFirework({ heart: true, y: 8, x: 0, z: -10 });
     setTimeout(() => launchFirework({ heart: true, y: 7, x: -6, z: -12 }), 500);
     setTimeout(() => launchFirework({ heart: true, y: 7, x: 6, z: -12 }), 900);
@@ -1205,10 +1206,10 @@ function typeLetter() {
     if (ci >= txt.length) {
       p.classList.remove('typing');
       p = null; pi++; ci = 0;
-      setTimeout(step, 500);
+      setTimeout(step, 260);
       return;
     }
-    setTimeout(step, /[.,!?…:]/.test(txt[ci - 1]) ? 200 : 34);
+    setTimeout(step, /[.,!?…:]/.test(txt[ci - 1]) ? 85 : 16);
   };
   step();
 }
