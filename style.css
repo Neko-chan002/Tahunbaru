@@ -248,6 +248,10 @@ body:not(.opened) #content * { pointer-events: none !important; }
   background-position: 0 44px; box-shadow: 0 30px 60px rgba(0,0,0,.45); animation: unfold .9s cubic-bezier(.2,.9,.3,1.2);
 }
 .letter::before { content: '💗'; position: absolute; top: -18px; right: 26px; font-size: 2.2rem; transform: rotate(14deg); }
+.note { animation: none; }
+.note::before { content: attr(data-badge); }
+.note p { white-space: pre-line; margin-bottom: 2rem; }
+.note p:last-child { margin-bottom: 0; }
 @keyframes unfold { from { opacity: 0; transform: translateY(40px) scaleY(.6); } to { opacity: 1; transform: none; } }
 #letterText p { white-space: pre-line; margin-bottom: 2rem; }
 #letterText p.typing::after { content: '|'; color: var(--pink2); animation: blink .7s steps(1) infinite; margin-left: 2px; }
@@ -383,7 +387,8 @@ button, .flip, .polaroid, .envelope { touch-action: manipulation; user-select: n
   .letter { --lh: 1.85rem; padding: 36px 20px 26px; font-size: 1.28rem; line-height: var(--lh);
     background-image: repeating-linear-gradient(180deg, transparent 0 calc(var(--lh) - 1px), rgba(200,140,170,.25) calc(var(--lh) - 1px) var(--lh));
     background-position: 0 34px; }
-  #letterText p { margin-bottom: var(--lh); }
+  #letterText p, .note p { margin-bottom: var(--lh); }
+  .note p:last-child { margin-bottom: 0; }
 
   .ending .signature { font-size: 1.45rem; }
 

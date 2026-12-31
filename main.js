@@ -936,46 +936,16 @@ function fillContent() {
   });
   document.title = `Selamat Tahun Baru ${CONFIG.tahunBaru}, ${CONFIG.namaKamu} 💖`;
 
-  // terima kasih
-  $('#thanksGrid').innerHTML = (CONFIG.terimaKasih || []).map((x, i) => `
-    <article class="card reveal" style="--d:${(i % 3) * 110}ms">
-      <div class="card-emoji">${esc(x.emoji)}</div>
-      <h3>${esc(x.judul)}</h3>
-      <p>${esc(x.isi)}</p>
-    </article>`).join('');
+  const toNoteHTML = (val) => {
+    const raw = typeof val === 'string' ? val : (val || []).map((x) => (typeof x === 'string' ? x : x.isi)).join('\n\n');
+    return raw.split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p.trim())}</p>`).join('');
+  };
 
-  // kesalahan & maaf (kalau ada field "tapi", pakai flip-card; kalau tidak, pakai kartu biasa)
-  $('#grumbleGrid').innerHTML = (CONFIG.kekesalan || []).map((x, i) => x.tapi ? `
-    <div class="flip reveal" style="--d:${(i % 3) * 110}ms">
-      <div class="flip-inner">
-        <div class="flip-face front">
-          <div class="card-emoji">${esc(x.emoji)}</div>
-          <h3>${esc(x.judul)}</h3>
-          <p>${esc(x.isi)}</p>
-          <small>${TAP} buat lihat balasannya →</small>
-        </div>
-        <div class="flip-face back">
-          <div class="card-emoji">🥰</div>
-          <h3>Tapi…</h3>
-          <p>${esc(x.tapi)}</p>
-          <small>${TAP} lagi buat balik ↺</small>
-        </div>
-      </div>
-    </div>` : `
-    <article class="card reveal" style="--d:${(i % 3) * 110}ms">
-      <div class="card-emoji">${esc(x.emoji)}</div>
-      <h3>${esc(x.judul)}</h3>
-      <p>${esc(x.isi)}</p>
-    </article>`).join('');
-  $$('.flip').forEach((f) => f.addEventListener('click', () => {
-    f.classList.toggle('flipped');
-    vibrate(15);
-    if (f.classList.contains('flipped')) {
-      const p = new THREE.Vector3();
-      bearGirl.userData.head.getWorldPosition(p);
-      popHearts(p, 4, 0.5);
-    }
-  }));
+  // terima kasih (catatan menyatu seperti bab 5)
+  $('#thanksNote').innerHTML = toNoteHTML(CONFIG.terimaKasih);
+
+  // kesalahan & maaf (catatan menyatu seperti bab 5)
+  $('#apologyNote').innerHTML = toNoteHTML(CONFIG.kekesalan);
 
   // harapan
   $('#wishList').innerHTML = (CONFIG.harapan || []).map((w, i) => `
