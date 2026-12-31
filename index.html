@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#150c30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Untukmu 💖">
+  <meta name="format-detection" content="telephone=no">
+  <title>Selamat Tahun Baru 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body class="locked">
+  <canvas id="scene"></canvas>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-heart">💗</div>
+    <p id="loaderText">Menyiapkan sesuatu yang spesial…</p>
+  </div>
+
+  <!-- Intro -->
+  <section id="intro">
+    <div class="intro-top">
+      <p class="intro-small">psst… ada hadiah kecil</p>
+      <h1 class="intro-title">untuk <span data-bind="namaKamu">kamu</span></h1>
+    </div>
+    <div class="intro-bottom">
+      <button id="btnOpen" class="btn btn-big">🎁 Buka Hadiahnya</button>
+      <p class="intro-hint">nyalakan suaranya ya 🔊</p>
+    </div>
+  </section>
+
+  <button id="btnMusic" class="fab hidden" aria-label="Musik" title="Musik">🎵</button>
+  <nav id="dots" aria-label="Navigasi"></nav>
+
+  <main id="content">
+    <!-- HERO -->
+    <section id="hero" class="panel hero" data-label="Tahun Baru">
+      <div class="hero-top">
+        <p class="eyebrow">bye <span data-bind="tahunLalu"></span>, hello</p>
+        <h1 class="hero-title">Selamat Tahun Baru <span class="year" data-bind="tahunBaru"></span></h1>
+        <p class="hero-sub" data-bind="pembuka"></p>
+      </div>
+      <div class="hero-bottom">
+        <div id="countdown" class="countdown">
+          <div class="cd-box" id="cd-days-box"><b id="cd-d">0</b><span>hari</span></div>
+          <div class="cd-box"><b id="cd-h">00</b><span>jam</span></div>
+          <div class="cd-box"><b id="cd-m">00</b><span>menit</span></div>
+          <div class="cd-box"><b id="cd-s">00</b><span>detik</span></div>
+        </div>
+        <p id="cd-label" class="cd-label">menuju tahun baru bareng kamu ✨</p>
+        <p class="bear-hint">psst… coba klik beruangnya 🐻</p>
+        <a href="#terima-kasih" class="scroll-hint">scroll ke bawah<br><span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- TERIMA KASIH -->
+    <section id="terima-kasih" class="panel" data-label="Terima Kasih">
+      <p class="eyebrow reveal">bab satu</p>
+      <h2 class="section-title reveal">Terima Kasih, Sayang</h2>
+      <p class="section-sub reveal">untuk semua hal kecil &amp; besar di <span data-bind="tahunLalu"></span></p>
+      <div id="thanksGrid" class="grid"></div>
+    </section>
+
+    <!-- KENANGAN -->
+    <section id="kenangan" class="panel" data-label="Kenangan">
+      <p class="eyebrow reveal">bab dua</p>
+      <h2 class="section-title reveal">Kenangan Kita di <span data-bind="tahunLalu"></span></h2>
+      <p class="section-sub reveal" id="memoryCount">foto &amp; video yang pengin aku abadikan selamanya</p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- KEKESALAN -->
+    <section id="kekesalan" class="panel" data-label="Kekesalan">
+      <p class="eyebrow reveal">bab tiga</p>
+      <h2 class="section-title reveal">Kekesalan Aku di <span data-bind="tahunLalu"></span> 😤</h2>
+      <p class="section-sub reveal">jujur-jujuran ya… (klik kartunya buat lihat balasannya)</p>
+      <div id="grumbleGrid" class="grid"></div>
+    </section>
+
+    <!-- HARAPAN -->
+    <section id="harapan" class="panel" data-label="Harapan">
+      <p class="eyebrow reveal">bab empat</p>
+      <h2 class="section-title reveal">Harapan Aku di <span data-bind="tahunBaru"></span></h2>
+      <p class="section-sub reveal">tulis di lampion, terbangkan ke langit</p>
+      <ul id="wishList" class="wishes"></ul>
+      <button id="btnLantern" class="btn reveal">🏮 Terbangkan Harapan Kita</button>
+    </section>
+
+    <!-- SURAT -->
+    <section id="surat" class="panel" data-label="Surat">
+      <p class="eyebrow reveal">bab lima</p>
+      <h2 class="section-title reveal">Sepucuk Surat Buat Kamu</h2>
+      <div id="envelope" class="envelope reveal" role="button" tabindex="0" aria-label="Buka surat">
+        <div class="env-body"></div>
+        <div class="env-paper"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">💌</div>
+      </div>
+      <p class="section-sub reveal" id="envHint">klik amplopnya</p>
+      <article id="letter" class="letter hidden">
+        <div id="letterText"></div>
+        <p class="letter-sign hidden">— dengan sepenuh hati, <span data-bind="namaAku"></span></p>
+      </article>
+    </section>
+
+    <!-- PENUTUP -->
+    <section id="penutup" class="panel ending" data-label="Penutup">
+      <h2 class="hero-title small reveal" data-bind="penutupJudul"></h2>
+      <p class="hero-sub reveal" data-bind="penutup"></p>
+      <button id="btnFireworks" class="btn btn-big reveal">🎆 Nyalakan Kembang Api</button>
+      <p class="signature reveal">dengan sayang, <span data-bind="namaAku"></span> 💖</p>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <button class="lb-btn lb-close" aria-label="Tutup">✕</button>
+    <button class="lb-btn lb-prev" aria-label="Sebelumnya">‹</button>
+    <div class="lb-stage"></div>
+    <button class="lb-btn lb-next" aria-label="Berikutnya">›</button>
+    <div class="lb-caption"></div>
+  </div>
+
+  <div id="bigCount" class="big-count hidden"></div>
+  <div id="toast" class="toast"></div>
+  <audio id="bgm" loop preload="auto"></audio>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Taruh 1 lagu (mp3 / m4a / ogg) di folder ini, misalnya lagu favorit kalian berdua.
+Lagu akan otomatis diputar saat hadiahnya dibuka, dan ada tombol 🎵 untuk mematikan/menyalakan.

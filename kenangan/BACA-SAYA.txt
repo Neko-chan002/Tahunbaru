@@ -1,0 +1,15 @@
+Taruh FOTO dan VIDEO kenangan kalian di folder ini.
+
+Format nama file (biar tanggal & judul muncul otomatis):
+    2026-02-14_Valentine pertama kita.jpg
+    2026-06-20_Pantai sore itu.mp4
+    2026-12-31 Malam tahun baru.png
+
+Format yang didukung:
+    Foto  : jpg, jpeg, png, gif, webp, avif
+    Video : mp4 (paling aman), webm, mov
+
+Mau tambah cerita panjang di setiap kenangan? Buat file "keterangan.txt" di folder ini:
+    2026-02-14_Valentine pertama kita.jpg | Hari itu kamu telat sejam, tapi senyum kamu bikin lupa semuanya.
+
+Setelah menambah file, cukup refresh browser (server.py memindai ulang otomatis).
