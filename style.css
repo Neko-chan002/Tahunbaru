@@ -206,8 +206,8 @@ body:not(.opened) #content * { pointer-events: none !important; }
 /* Wishes */
 .wishes { list-style: none; max-width: 780px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
 .wishes li {
-  display: flex; gap: 16px; align-items: center; text-align: left; padding: 18px 22px; border-radius: 20px;
-  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); line-height: 1.6;
+  display: flex; gap: 16px; align-items: flex-start; text-align: left; padding: 18px 22px; border-radius: 20px;
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); line-height: 1.65; white-space: pre-line;
   transition: border-color .6s, box-shadow .6s, opacity .9s ease var(--d,0ms), transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms);
 }
 .wishes li .lan { font-size: 1.7rem; flex: none; transition: transform .8s; }
