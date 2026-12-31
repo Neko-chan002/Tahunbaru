@@ -1257,7 +1257,7 @@ async function boot() {
   }
   drawSign(CONFIG.tahunBaru);
   document.fonts.ready.then(() => drawSign(CONFIG.tahunBaru));
-  setTimeout(() => $('#loader').classList.add('done'), 600);
+  setTimeout(() => $('#loader').classList.add('done'), 2200);
   if (new URLSearchParams(location.search).has('buka')) setTimeout(openGift, 900);
 }
 boot();
