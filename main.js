@@ -944,8 +944,8 @@ function fillContent() {
       <p>${esc(x.isi)}</p>
     </article>`).join('');
 
-  // kekesalan
-  $('#grumbleGrid').innerHTML = (CONFIG.kekesalan || []).map((x, i) => `
+  // kesalahan & maaf (kalau ada field "tapi", pakai flip-card; kalau tidak, pakai kartu biasa)
+  $('#grumbleGrid').innerHTML = (CONFIG.kekesalan || []).map((x, i) => x.tapi ? `
     <div class="flip reveal" style="--d:${(i % 3) * 110}ms">
       <div class="flip-inner">
         <div class="flip-face front">
@@ -961,7 +961,12 @@ function fillContent() {
           <small>${TAP} lagi buat balik ↺</small>
         </div>
       </div>
-    </div>`).join('');
+    </div>` : `
+    <article class="card reveal" style="--d:${(i % 3) * 110}ms">
+      <div class="card-emoji">${esc(x.emoji)}</div>
+      <h3>${esc(x.judul)}</h3>
+      <p>${esc(x.isi)}</p>
+    </article>`).join('');
   $$('.flip').forEach((f) => f.addEventListener('click', () => {
     f.classList.toggle('flipped');
     vibrate(15);
